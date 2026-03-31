@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumea Disney ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #FFD700;
+      --rose: #FF6B9D;
+      --blue: #1A1A6E;
+      --sky: #4FC3F7;
+      --purple: #7C3AED;
+      --cream: #FFF8F0;
+      --dark: #0D0D2B;
+    }
+ 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+    }
+ 
+    /* STARS */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(1px 1px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 50%, white, transparent),
+        radial-gradient(1px 1px at 55% 15%, white, transparent),
+        radial-gradient(1px 1px at 75% 40%, white, transparent),
+        radial-gradient(1px 1px at 90% 70%, white, transparent),
+        radial-gradient(1px 1px at 20% 80%, white, transparent),
+        radial-gradient(1px 1px at 60% 90%, white, transparent),
+        radial-gradient(2px 2px at 40% 30%, rgba(255,215,0,0.8), transparent),
+        radial-gradient(2px 2px at 80% 15%, rgba(255,215,0,0.8), transparent),
+        radial-gradient(1px 1px at 15% 60%, white, transparent),
+        radial-gradient(1px 1px at 50% 55%, white, transparent),
+        radial-gradient(1px 1px at 85% 85%, white, transparent);
+    }
+ 
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+      background: radial-gradient(ellipse at center top, #1a006e 0%, #0D0D2B 60%);
+      overflow: hidden;
+    }
+ 
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 160px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160'%3E%3Cpath fill='%230D0D2B' d='M0,80 C360,160 1080,0 1440,80 L1440,160 L0,160 Z'/%3E%3C/svg%3E") no-repeat bottom;
+      background-size: cover;
+      z-index: 2;
+    }
+ 
+    .castle-svg {
+      width: min(380px, 90vw);
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 40px rgba(100,100,255,0.5));
+      animation: float 4s ease-in-out infinite;
+    }
+ 
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+ 
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFD700, #FF6B9D, #4FC3F7, #FFD700);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+      line-height: 1.1;
+    }
+ 
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+ 
+    .hero-sub {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 1rem;
+      font-style: italic;
+      letter-spacing: 2px;
+    }
+ 
+    .sparkle-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      font-size: 1.8rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+ 
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+ 
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+ 
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+ 
+    .section-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, var(--rose), var(--sky));
+      margin: 0 auto 3rem;
+      border-radius: 2px;
+    }
+ 
+    /* HISTORY TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+ 
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--gold), var(--rose), var(--sky));
+      border-radius: 3px;
+    }
+ 
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+      animation: fadeInLeft 0.6s ease both;
+    }
+ 
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -2.15rem;
+      top: 0.4rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+ 
+    .tl-year {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--sky);
+      text-transform: uppercase;
+    }
+ 
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin: 0.2rem 0;
+    }
+ 
+    .tl-text {
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+    }
+ 
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+ 
+    /* PRINCESSES GRID */
+    .princess-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+ 
+    .princess-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 20px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      backdrop-filter: blur(4px);
+    }
+ 
+    .princess-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 50px rgba(255, 107, 157, 0.3);
+      border-color: var(--rose);
+    }
+ 
+    .princess-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 0.8rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    }
+ 
+    .princess-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+ 
+    .princess-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+ 
+    .princess-film {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      background: rgba(255,215,0,0.15);
+      color: var(--gold);
+      border-radius: 20px;
+      padding: 0.2rem 0.8rem;
+      border: 1px solid rgba(255,215,0,0.3);
+    }
+ 
+    /* CHARACTERS */
+    .chars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.2rem;
+    }
+ 
+    .char-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      border: 1px solid rgba(79,195,247,0.15);
+      transition: all 0.3s ease;
+    }
+ 
+    .char-card:hover {
+      background: rgba(79,195,247,0.1);
+      border-color: var(--sky);
+      transform: scale(1.05);
+    }
+ 
+    .char-emoji { font-size: 2.8rem; display: block; margin-bottom: 0.5rem; }
+ 
+    .char-name {
+      font-weight: 700;
+      color: var(--sky);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+ 
+    .char-trait {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      font-style: italic;
+    }
+ 
+    /* GALLERY */
+    .gallery-section {
+      background: radial-gradient(ellipse at center, rgba(124,58,237,0.12) 0%, transparent 70%);
+      border-radius: 30px;
+      padding: 3rem 2rem;
+    }
+ 
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+ 
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, #1a006e, #0d0d2b);
+      border: 1px solid rgba(255,215,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      cursor: default;
+      transition: transform 0.3s;
+    }
+ 
+    .gallery-item:hover { transform: scale(1.03); }
+ 
+    .gallery-label {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+ 
+    /* FUN FACTS */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+ 
+    .fact-card {
+      background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,107,157,0.08));
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 1.2rem 1.5rem;
+    }
+ 
+    .fact-card p { color: rgba(255,255,255,0.8); line-height: 1.7; }
+    .fact-card strong { color: var(--gold); }
+ 
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+    }
+ 
+    footer span { color: var(--rose); }
+ 
+    /* SECTION BG VARIANTS */
+    .bg-alt {
+      background: radial-gradient(ellipse at 80% 50%, rgba(255,107,157,0.07), transparent 60%);
+    }
+ 
+    /* SCROLL FADE */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+ 
+    /* MAGIC WAND CURSOR TRAIL (simple) */
+    .wand {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.4rem;
+      transition: left 0.05s, top 0.05s;
+    }
+  </style>
+</head>
+<body>
+ 
+<div class="stars"></div>
+ 
+<!-- HERO -->
+<div class="hero">
+  <!-- SVG Castle -->
+  <svg class="castle-svg" viewBox="0 0 380 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Towers -->
+    <rect x="30" y="120" width="40" height="130" fill="#2a2a9e" stroke="#4FC3F7" stroke-width="1"/>
+    <rect x="310" y="120" width="40" height="130" fill="#2a2a9e" stroke="#4FC3F7" stroke-width="1"/>
+    <rect x="160" y="60" width="60" height="190" fill="#3535b8" stroke="#4FC3F7" stroke-width="1.5"/>
+    <!-- Tower roofs -->
+    <polygon points="50,120 30,70 70,70" fill="#FFD700"/>
+    <polygon points="330,120 310,70 350,70" fill="#FFD700"/>
+    <polygon points="190,60 160,0 220,0" fill="#FF6B9D"/>
+    <!-- Middle sections -->
+    <rect x="70" y="155" width="90" height="95" fill="#2d2da8" stroke="#4FC3F7" stroke-width="1"/>
+    <rect x="220" y="155" width="90" height="95" fill="#2d2da8" stroke="#4FC3F7" stroke-width="1"/>
+    <!-- Gate arch -->
+    <rect x="168" y="195" width="44" height="55" rx="22" fill="#0D0D2B" stroke="#FFD700" stroke-width="1.5"/>
+    <!-- Windows -->
+    <ellipse cx="50" cy="100" rx="8" ry="10" fill="#FFD700" opacity="0.8"/>
+    <ellipse cx="330" cy="100" rx="8" ry="10" fill="#FFD700" opacity="0.8"/>
+    <ellipse cx="190" cy="40" rx="8" ry="10" fill="#4FC3F7" opacity="0.9"/>
+    <ellipse cx="110" cy="175" rx="7" ry="9" fill="#FFD700" opacity="0.7"/>
+    <ellipse cx="270" cy="175" rx="7" ry="9" fill="#FFD700" opacity="0.7"/>
+    <!-- Stars above castle -->
+    <text x="155" y="20" font-size="12" fill="#FFD700" opacity="0.9">✦</text>
+    <text x="210" y="15" font-size="10" fill="#FF6B9D">✦</text>
+    <text x="130" y="35" font-size="8" fill="#4FC3F7">✦</text>
+    <!-- Ground -->
+    <rect x="0" y="248" width="380" height="12" fill="#1a1a6e" rx="3"/>
+  </svg>
+ 
+  <h1 class="hero-title">Lumea Disney</h1>
+  <p class="hero-sub">„Toate visele devin realitate, dacă avem curajul să le urmăm."</p>
+  <div class="sparkle-row">✨ 🏰 ✨ 🌟 ✨</div>
+</div>
+ 
+<!-- HISTORY -->
+<section class="fade-in">
+  <h2 class="section-title">📖 Istoria Disney</h2>
+  <div class="section-line"></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1923</div>
+      <div class="tl-title">Nașterea unui imperiu</div>
+      <p class="tl-text">Walt Disney și fratele său Roy fondează <strong>Disney Brothers Cartoon Studio</strong> în Hollywood, California. Visul unui tânăr animator va schimba lumea pentru totdeauna.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1928</div>
+      <div class="tl-title">Mickey Mouse ia naștere 🐭</div>
+      <p class="tl-text">Apare <em>Steamboat Willie</em>, primul desen animat cu sunet sincronizat. Mickey Mouse devine instantaneu celebru în toată lumea și simbolul companiei Disney.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1937</div>
+      <div class="tl-title">Primul lungmetraj animat 🍎</div>
+      <p class="tl-text"><em>Albă ca Zăpada și cei șapte pitici</em> este primul film de animație de lungă durată din lume. Un succes uriaș, considerat o capodoperă a cinematografiei.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1955</div>
+      <div class="tl-title">Disneyland se deschide 🎢</div>
+      <p class="tl-text">Walt Disney deschide primul parc de distracții Disney în Anaheim, California. Milioane de vizitatori vin să trăiască magia în lumea reală.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1989–1999</div>
+      <div class="tl-title">Era de Aur a Disney ✨</div>
+      <p class="tl-text">O perioadă legendară cu filme precum <em>Mica Sirenă</em>, <em>Frumoasa și Bestia</em>, <em>Aladdin</em>, <em>Regele Leu</em> și <em>Mulan</em> – filme care au cucerit generații întregi.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2006</div>
+      <div class="tl-title">Disney cumpără Pixar 🎬</div>
+      <p class="tl-text">Disney achiziționează studioul Pixar pentru 7,4 miliarde de dolari, dând naștere unui parteneriat ce a produs bijuterii precum <em>Up</em>, <em>WALL-E</em> și <em>Coco</em>.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013 – prezent</div>
+      <div class="tl-title">Era modernă ❄️</div>
+      <p class="tl-text"><em>Frozen</em>, <em>Moana</em>, <em>Encanto</em> și <em>Wish</em> aduc o nouă generație de prințese puternice și povești despre identitate, familie și curaj.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- PRINCESSES -->
+<section class="bg-alt fade-in">
+  <h2 class="section-title">👑 Prințesele Disney</h2>
+  <div class="section-line"></div>
+  <div class="princess-grid">
+    <div class="princess-card">
+      <span class="princess-emoji">🍎</span>
+      <div class="princess-name">Albă ca Zăpada</div>
+      <p class="princess-desc">Blândă și optimistă, prima prințesă Disney. Crede că bunătatea învinge răul.</p>
+      <span class="princess-film">1937</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">👠</span>
+      <div class="princess-name">Cenușăreasa</div>
+      <p class="princess-desc">Răbdătoare și iubitoare, dovedește că visele frumoase se pot împlini.</p>
+      <span class="princess-film">1950</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">🌹</span>
+      <div class="princess-name">Aurora</div>
+      <p class="princess-desc">Frumoasa adormită, grațioasă și elegantă ca o zână din basme.</p>
+      <span class="princess-film">1959</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">🐚</span>
+      <div class="princess-name">Ariel</div>
+      <p class="princess-desc">Curioasă și aventuroasă, mica sirenă visează la lumea de deasupra apei.</p>
+      <span class="princess-film">1989</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">🌹</span>
+      <div class="princess-name">Belle</div>
+      <p class="princess-desc">Inteligentă și iubitoare de cărți, descoperă frumusețea sufletului.</p>
+      <span class="princess-film">1991</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">🪔</span>
+      <div class="princess-name">Jasmine</div>
+      <p class="princess-desc">Independentă și curajoasă, refuză să fie definită de titlul ei de prințesă.</p>
+      <span class="princess-film">1992</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">🦁</span>
+      <div class="princess-name">Pocahontas</div>
+      <p class="princess-desc">Înțeleaptă și conectată la natură, luptă pentru pace și înțelegere.</p>
+      <span class="princess-film">1995</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">⚔️</span>
+      <div class="princess-name">Mulan</div>
+      <p class="princess-desc">Curajoasă și determinată, salvează China deghizată în soldat.</p>
+      <span class="princess-film">1998</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">🐸</span>
+      <div class="princess-name">Tiana</div>
+      <p class="princess-desc">Harnică și ambițioasă, prima prințesă Disney afro-americană.</p>
+      <span class="princess-film">2009</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">☀️</span>
+      <div class="princess-name">Rapunzel</div>
+      <p class="princess-desc">Creativă și plină de energie, cu părul magic de 70 de metri!</p>
+      <span class="princess-film">2010</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">❄️</span>
+      <div class="princess-name">Elsa & Anna</div>
+      <p class="princess-desc">Dovedesc că dragostea dintre surori este cea mai puternică magie.</p>
+      <span class="princess-film">2013</span>
+    </div>
+    <div class="princess-card">
+      <span class="princess-emoji">🌊</span>
+      <div class="princess-name">Moana</div>
+      <p class="princess-desc">Îndrăzneață și liberă, alege marea în loc de coroana regală.</p>
+      <span class="princess-film">2016</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- CHARACTERS -->
+<section class="fade-in">
+  <h2 class="section-title">🎭 Personaje Principale</h2>
+  <div class="section-line"></div>
+  <div class="chars-grid">
+    <div class="char-card">
+      <span class="char-emoji">🐭</span>
+      <div class="char-name">Mickey Mouse</div>
+      <p class="char-trait">Simbol Disney, vesel și curajos</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🐭</span>
+      <div class="char-name">Minnie Mouse</div>
+      <p class="char-trait">Elegantă și plină de stil</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🦆</span>
+      <div class="char-name">Donald Duck</div>
+      <p class="char-trait">Irascibil dar cu inimă bună</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🐶</span>
+      <div class="char-name">Goofy</div>
+      <p class="char-trait">Stângaci și amuzant, cel mai bun prieten</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🦁</span>
+      <div class="char-name">Simba</div>
+      <p class="char-trait">Regele Leu, curajos și nobil</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🧞</span>
+      <div class="char-name">Genie</div>
+      <p class="char-trait">Cel mai amuzant personaj din Aladdin</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🦌</span>
+      <div class="char-name">Bambi</div>
+      <p class="char-trait">Sensibil și nevinovat, simbolul naturii</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🐘</span>
+      <div class="char-name">Dumbo</div>
+      <p class="char-trait">Diferit de ceilalți, dar cu un dar special</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🎪</span>
+      <div class="char-name">Pinocchio</div>
+      <p class="char-trait">Păpușa care visează să fie real</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🐠</span>
+      <div class="char-name">Nemo & Dory</div>
+      <p class="char-trait">Aventuri subacvatice și prietenie adevărată</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🤠</span>
+      <div class="char-name">Woody & Buzz</div>
+      <p class="char-trait">Prietenia care depășește orice obstacol</p>
+    </div>
+    <div class="char-card">
+      <span class="char-emoji">🦎</span>
+      <div class="char-name">Pascal & Maximus</div>
+      <p class="char-trait">Cei mai loiali prieteni ai Rapunzelei</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- GALLERY -->
+<section class="gallery-section fade-in">
+  <h2 class="section-title">🎨 Galerie Magică</h2>
+  <div class="section-line"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      🏰
+      <span class="gallery-label">Castelul Cenușăresei</span>
+    </div>
+    <div class="gallery-item">
+      🌊❄️
+      <span class="gallery-label">Regatul Arendelle – Frozen</span>
+    </div>
+    <div class="gallery-item">
+      🐚🌊
+      <span class="gallery-label">Lumea subacvatică – Mica Sirenă</span>
+    </div>
+    <div class="gallery-item">
+      🌴☀️
+      <span class="gallery-label">Insula lui Moana</span>
+    </div>
+    <div class="gallery-item">
+      🦁🌅
+      <span class="gallery-label">Mândria Stâncilor – Regele Leu</span>
+    </div>
+    <div class="gallery-item">
+      🪔🌙
+      <span class="gallery-label">Agrabah – Aladdin</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- FUN FACTS -->
+<section class="fade-in">
+  <h2 class="section-title">💡 Știai că...?</h2>
+  <div class="section-line"></div>
+  <div class="facts-grid">
+    <div class="fact-card">
+      <p>🎙️ <strong>Walt Disney</strong> a fost vocea originală a lui Mickey Mouse timp de mulți ani!</p>
+    </div>
+    <div class="fact-card">
+      <p>🍎 <strong>Albă ca Zăpada</strong> a costat 1,5 milioane de dolari să fie produsă — o sumă uriașă pentru 1937.</p>
+    </div>
+    <div class="fact-card">
+      <p>❄️ <strong>„Let It Go"</strong> din Frozen a fost tradusă și înregistrată în 42 de limbi diferite!</p>
+    </div>
+    <div class="fact-card">
+      <p>🏰 <strong>Castelul Disney</strong> din logo s-a inspirat din Castelul Neuschwanstein din Germania.</p>
+    </div>
+    <div class="fact-card">
+      <p>🐭 <strong>Mickey Mouse</strong> a primit o stea pe Hollywood Walk of Fame în 1978 — primul personaj de desene animate!</p>
+    </div>
+    <div class="fact-card">
+      <p>🎬 Disney a produs peste <strong>600 de filme</strong> și scurtmetraje de-a lungul istoriei sale de 100 de ani.</p>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div style="font-size:2rem; margin-bottom:1rem;">✨ 🏰 ✨</div>
+  <p>Realizat cu <span>♥</span> pentru lumea magică Disney</p>
+  <p style="margin-top:0.5rem; font-size:0.8rem;">„It's kind of fun to do the impossible." — Walt Disney</p>
+</footer>
+ 
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+ 
+  // Stagger timeline items
+  document.querySelectorAll('.tl-item').forEach((el, i) => {
+    el.style.animationDelay = `${i * 0.1}s`;
+  });
+</script>
+</body>
+</html>
